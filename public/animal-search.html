@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find My Pet & Species Guidance - PetCare Pro</title>
+    <meta name="description" content="Search animal species for personalized dietary care, pathology predispositions, and clinical triage tips.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col antialiased">
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🐾
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-xl font-extrabold text-slate-800 tracking-tight">PetCare</span>
+                            <span class="text-xl font-extrabold text-blue-600 tracking-tight">Pro</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Clinical Consultation & AI Triage</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="ai-consultation.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">
+                        <span class="flex items-center space-x-1.5">
+                            <span>AI Consultation</span>
+                            <span class="text-[10px] bg-gradient-to-r from-teal-500 to-blue-500 text-white font-bold px-1.5 py-0.2 rounded-full">24/7</span>
+                        </span>
+                    </a>
+                    <a href="vet-booking.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Book Vet</a>
+                    <a href="pet-database.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Pet Database</a>
+                    <a href="animal-search.html" class="nav-link text-blue-600 font-semibold active">Find My Pet</a>
+                </nav>
+
+                <!-- Action Button & Mobile Hamburger -->
+                <div class="flex items-center space-x-3">
+                    <a href="vet-booking.html" class="hidden sm:inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                        <span>Book Visit</span>
+                        <span class="ml-1">&rarr;</span>
+                    </a>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-600 hover:text-blue-600 rounded-lg focus:outline-none" aria-label="Toggle Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="lg:hidden hidden pt-3 pb-2 border-t border-slate-100 mt-2">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🏠 Home</a>
+                    <a href="ai-consultation.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🤖 AI Consultation (24/7)</a>
+                    <a href="vet-booking.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">👨‍⚕️ Book Veterinarian</a>
+                    <a href="pet-database.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">📚 Pet Database</a>
+                    <a href="animal-search.html" class="px-3 py-2 rounded-lg text-blue-600 bg-blue-50 font-semibold">🔍 Find My Pet</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 sm:py-12">
+        <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Find Your Pet Species</h1>
+                <p class="text-xs sm:text-base text-slate-600 mt-2 max-w-xl mx-auto">
+                    Search for your pet species to review tailored nutritional guidance, predisposed health concerns, and clinical care tips.
+                </p>
+            </div>
+
+            <!-- Search Bar Box -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm">
+                <div class="relative max-w-xl mx-auto">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Type animal species (e.g. Dog, Cat, Parrot, Rabbit, Turtle, Hamster)..." 
+                        class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl pl-11 pr-4 py-3.5 text-sm sm:text-base focus:bg-white focus:border-blue-500 focus:outline-none transition-colors"
+                    >
+
+                    <!-- Suggestions Dropdown -->
+                    <div id="search-suggestions" class="absolute z-30 left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-xl hidden overflow-hidden">
+                    </div>
+                </div>
+
+                <!-- Quick Species Badges -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
+                    <span class="text-slate-400">Quick view:</span>
+                    <button onclick="loadSpecies('dog')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🐕 Dog</button>
+                    <button onclick="loadSpecies('cat')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🐱 Cat</button>
+                    <button onclick="loadSpecies('bird')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🦜 Bird</button>
+                    <button onclick="loadSpecies('rabbit')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🐰 Rabbit</button>
+                    <button onclick="loadSpecies('fish')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🐠 Fish</button>
+                    <button onclick="loadSpecies('turtle')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full">🐢 Turtle</button>
+                </div>
+            </div>
+
+            <!-- Species Details Display -->
+            <div id="species-result-card" class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div id="species-header" class="bg-gradient-to-r from-blue-600 to-teal-600 text-white p-6 sm:p-8">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center">
+                                <span class="mr-2">🏥</span> Common Health Concerns
+                            </h3>
+                            <div id="species-diseases" class="space-y-3">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center">
+                                <span class="mr-2">💡</span> Species Care & Protocols
+                            </h3>
+                            <div id="species-tips">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 PetCare Pro Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        let timer = null;
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        async function loadSpecies(id) {
+            const sugg = document.getElementById('search-suggestions');
+            if (sugg) sugg.classList.add('hidden');
+
+            try {
+                const res = await window.API.getAnimalById(id);
+                const animal = res.data;
+
+                document.getElementById('species-header').innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="text-5xl sm:text-6xl p-3 bg-white/20 rounded-2xl backdrop-blur-sm">${animal.emoji}</div>
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <h2 class="text-2xl sm:text-3xl font-bold capitalize">${escapeHtml(animal.name)}</h2>
+                                    <span class="text-xs bg-white/30 px-2.5 py-0.5 rounded-full uppercase tracking-wider font-semibold">${escapeHtml(animal.category)}</span>
+                                </div>
+                                <p class="mt-1 text-sm text-blue-50 max-w-xl">${escapeHtml(animal.description)}</p>
+                            </div>
+                        </div>
+                        <a href="vet-booking.html?pet=${animal.id}&reason=General care exam for ${escapeHtml(animal.name)}" 
+                           class="bg-white text-blue-700 hover:bg-blue-50 px-4 py-2 rounded-xl text-sm font-bold shadow-md transition-all whitespace-nowrap text-center">
+                            Book Specialized Vet &rarr;
+                        </a>
+                    </div>
+                `;
+
+                document.getElementById('species-diseases').innerHTML = animal.diseases.map(d => `
+                    <div class="border border-gray-200 rounded-xl p-4 bg-white hover:border-blue-300 transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-bold text-gray-800 text-sm sm:text-base">${escapeHtml(d.name)}</h4>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full font-medium ${d.severity.includes('Critical') || d.severity.includes('Severe') ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}">${escapeHtml(d.severity)}</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-1"><strong>Symptoms:</strong> ${escapeHtml(d.symptoms)}</p>
+                        <p class="text-xs text-gray-600"><strong>Treatment:</strong> ${escapeHtml(d.treatment)}</p>
+                    </div>
+                `).join('');
+
+                document.getElementById('species-tips').innerHTML = `
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                        <h4 class="font-bold text-blue-900 mb-2 text-sm">💡 Care & Monitoring Checklist</h4>
+                        <ul class="space-y-1.5 text-xs text-blue-800">
+                            ${animal.consultationTips.map(t => `<li>• ${escapeHtml(t)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-right">
+                        <a href="ai-consultation.html" class="text-xs font-semibold text-blue-600 hover:underline">
+                            Need symptom diagnosis? Chat with AI Assistant &rarr;
+                        </a>
+                    </div>
+                `;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            const sugg = document.getElementById('search-suggestions');
+            clearTimeout(timer);
+
+            if (query.length < 2) {
+                sugg.classList.add('hidden');
+                return;
+            }
+
+            timer = setTimeout(async () => {
+                try {
+                    const res = await window.API.searchAnimals(query);
+                    if (res.results && res.results.length > 0) {
+                        sugg.innerHTML = res.results.slice(0, 5).map(item => `
+                            <div class="p-3 hover:bg-blue-50 cursor-pointer border-b last:border-b-0 flex items-center justify-between"
+                                 onclick="loadSpecies('${item.animal.id}')">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">${item.animal.emoji}</span>
+                                    <div>
+                                        <div class="font-semibold text-gray-800 text-sm capitalize">${escapeHtml(item.animal.name)}</div>
+                                        <div class="text-xs text-gray-500">${escapeHtml(item.animal.category)}</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">View &rarr;</span>
+                            </div>
+                        `).join('');
+                        sugg.classList.remove('hidden');
+                    } else {
+                        sugg.innerHTML = `<div class="p-3 text-xs text-gray-500 text-center">No matching species for "${escapeHtml(query)}"</div>`;
+                        sugg.classList.remove('hidden');
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }, 250);
+        });
+
+        document.addEventListener('click', (e) => {
+            const sugg = document.getElementById('search-suggestions');
+            const inp = document.getElementById('search-input');
+            if (sugg && inp && !sugg.contains(e.target) && e.target !== inp) {
+                sugg.classList.add('hidden');
+            }
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSpecies('dog');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Pro - Online Pet Consultation & Health Platform</title>
+    <meta name="description" content="Professional veterinary care, instant 24/7 AI-powered pet symptom triage, and seamless appointment booking with certified veterinarians.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col antialiased">
+    <!-- Top Emergency Banner -->
+    <div class="bg-gradient-to-r from-red-600 to-rose-700 text-white text-xs py-1.5 px-4 text-center font-medium flex items-center justify-center space-x-2">
+        <span>🚨 Pet in critical condition? Immediate poison, trauma, or respiratory distress?</span>
+        <a href="vet-booking.html" class="underline font-bold hover:text-red-100 ml-1">Connect with Emergency Vets</a>
+        <span class="hidden sm:inline">| Call 24/7 Hotline: 1-800-PET-EMRG</span>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🐾
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-xl font-extrabold text-slate-800 tracking-tight">PetCare</span>
+                            <span class="text-xl font-extrabold text-blue-600 tracking-tight">Pro</span>
+                            <span class="text-[10px] bg-blue-100 text-blue-800 font-bold px-1.5 py-0.5 rounded tracking-wide uppercase">v1.0</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Clinical Consultation & AI Triage</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-blue-600 font-semibold active">Home</a>
+                    <a href="ai-consultation.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">
+                        <span class="flex items-center space-x-1.5">
+                            <span>AI Consultation</span>
+                            <span class="text-[10px] bg-gradient-to-r from-teal-500 to-blue-500 text-white font-bold px-1.5 py-0.2 rounded-full">24/7</span>
+                        </span>
+                    </a>
+                    <a href="vet-booking.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Book Vet</a>
+                    <a href="pet-database.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Pet Database</a>
+                    <a href="animal-search.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Find My Pet</a>
+                </nav>
+
+                <!-- Action Button & Mobile Hamburger -->
+                <div class="flex items-center space-x-3">
+                    <a href="vet-booking.html" class="hidden sm:inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                        <span>Book Visit</span>
+                        <span class="ml-1">&rarr;</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-600 hover:text-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Toggle Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="lg:hidden hidden pt-3 pb-2 border-t border-slate-100 mt-2">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-blue-600 bg-blue-50 font-semibold">🏠 Home</a>
+                    <a href="ai-consultation.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🤖 AI Consultation (24/7)</a>
+                    <a href="vet-booking.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">👨‍⚕️ Book Veterinarian</a>
+                    <a href="pet-database.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">📚 Pet Database</a>
+                    <a href="animal-search.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🔍 Find My Pet</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1">
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-b border-slate-200">
+            <div class="container mx-auto px-4 sm:px-6 py-12 sm:py-20">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div class="inline-flex items-center space-x-2 bg-blue-100/80 text-blue-800 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-6 border border-blue-200 shadow-xs">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                        </span>
+                        <span>Live 24/7 Clinical Pet Triage & Certified Care</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight sm:leading-none mb-6">
+                        Next-Generation Care for Every <span class="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">Beloved Pet</span>
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+                        Instant AI symptom triage, verified medical reference protocols, and immediate appointment scheduling with certified veterinary specialists.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                        <a href="ai-consultation.html" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                            <span>🤖 Start AI Consultation</span>
+                            <span>&rarr;</span>
+                        </a>
+                        <a href="vet-booking.html" class="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 font-semibold px-7 py-3.5 rounded-xl border border-slate-300 shadow-sm transition-all flex items-center justify-center space-x-2">
+                            <span>👨‍⚕️ Book a Veterinarian</span>
+                        </a>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 sm:mt-16 pt-8 border-t border-slate-200">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-blue-600">12,500+</div>
+                            <div class="text-xs text-slate-500 font-medium mt-1">Cases Triaged</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">&lt; 15 Sec</div>
+                            <div class="text-xs text-slate-500 font-medium mt-1">AI Response Time</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-purple-600">4.9 / 5.0</div>
+                            <div class="text-xs text-slate-500 font-medium mt-1">Vet Care Rating</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-amber-600">100%</div>
+                            <div class="text-xs text-slate-500 font-medium mt-1">Certified Specialists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="container mx-auto px-4 sm:px-6 py-12 sm:py-16">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Complete Veterinary Care Ecosystem</h2>
+                <p class="text-sm sm:text-base text-slate-500 mt-2 max-w-xl mx-auto">Explore dedicated services designed for pet owners, from rapid triage to routine wellness.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1: AI Chat -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4">🤖</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">AI Consultation</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                            Describe symptoms like vomiting, lethargy, or coughing and receive immediate severity grading, home care steps, and specialty matching.
+                        </p>
+                    </div>
+                    <a href="ai-consultation.html" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition-colors text-center block">
+                        Launch Assistant &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 2: Vet Booking -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4">👨‍⚕️</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Certified Vet Booking</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                            Connect with board-certified small animal surgeons, exotic avian experts, and 24/7 emergency physicians.
+                        </p>
+                    </div>
+                    <a href="vet-booking.html" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition-colors text-center block">
+                        Schedule Appointment &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 3: Pet Database -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4">📚</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Pet Database</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                            Detailed clinical reference on diseases, treatments, severity levels, and monitoring guidelines across 7 major animal species.
+                        </p>
+                    </div>
+                    <a href="pet-database.html" class="w-full bg-purple-50 hover:bg-purple-100 text-purple-700 font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition-colors text-center block">
+                        Browse Conditions &rarr;
+                    </a>
+                </div>
+
+                <!-- Feature 4: Species Finder -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover-lift flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">🔍</div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Find My Pet</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+                            Instant search for tailored nutritional care, habitat maintenance, and species-specific emergency red flags.
+                        </p>
+                    </div>
+                    <a href="animal-search.html" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold py-2.5 rounded-xl text-xs sm:text-sm transition-colors text-center block">
+                        Search Animal &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Emergency Toxic Guide Callout -->
+            <div class="mt-12 bg-gradient-to-r from-slate-900 to-blue-950 rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="flex items-start space-x-4">
+                    <div class="text-4xl">⚠️</div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold">Common Household Pet Toxins</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
+                            Chocolate, Lilies (deadly to cats), Xylitol sweetener, Onions/Garlic, Grapes/Raisins, and Human NSAIDs (Ibuprofen) require urgent emergency decontamination.
+                        </p>
+                    </div>
+                </div>
+                <a href="ai-consultation.html" 
+                   class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl whitespace-nowrap transition-colors shadow-md">
+                    Check Toxin Triage Now &rarr;
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Col 1: Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">🐾</span>
+                        <span class="font-extrabold text-slate-800 text-lg">PetCare Pro</span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Comprehensive pet wellness ecosystem integrating intelligent AI triage and accredited veterinary clinics.
+                    </p>
+                    <div class="flex items-center space-x-2 text-xs pt-1">
+                        <span id="server-status-dot" class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                        <span id="server-status-text" class="text-slate-500 font-medium">Server: Online</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Clinical Services -->
+                <div>
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-3">Clinical Services</h4>
+                    <ul class="space-y-2 text-xs text-slate-500">
+                        <li><a href="ai-consultation.html" class="hover:text-blue-600">24/7 AI Health Consultation</a></li>
+                        <li><a href="vet-booking.html" class="hover:text-blue-600">Specialist Appointments</a></li>
+                        <li><a href="pet-database.html" class="hover:text-blue-600">Disease Pathology Index</a></li>
+                        <li><a href="animal-search.html" class="hover:text-blue-600">Species Diagnostics</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Species Coverage -->
+                <div>
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-3">Species Coverage</h4>
+                    <ul class="space-y-2 text-xs text-slate-500">
+                        <li><a href="animal-search.html" class="hover:text-blue-600">Canine Medicine & Surgery</a></li>
+                        <li><a href="animal-search.html" class="hover:text-blue-600">Feline Internal Care</a></li>
+                        <li><a href="animal-search.html" class="hover:text-blue-600">Avian & Exotic Birds</a></li>
+                        <li><a href="animal-search.html" class="hover:text-blue-600">Lagomorph & Small Pets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Emergency Contacts -->
+                <div>
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-3">24/7 Emergency Care</h4>
+                    <p class="text-xs text-slate-500 mb-2">Immediate hospital trauma lines:</p>
+                    <div class="text-sm font-bold text-red-600">1-800-PET-EMRG</div>
+                    <div class="text-xs text-slate-400 mt-1">Poison Control: 1-888-426-4435</div>
+                </div>
+            </div>
+
+            <!-- Disclaimer & Copyright -->
+            <div class="border-t border-slate-100 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+                <p>
+                    ⚠️ <strong>Clinical Disclaimer:</strong> PetCare Pro provides screening and informational triage. It does not constitute a definitive veterinary diagnosis. In emergencies, proceed immediately to the nearest veterinary hospital.
+                </p>
+                <div class="whitespace-nowrap">
+                    &copy; 2026 PetCare Pro Platform. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+        // Check health
+        fetch('/api/health').then(r => r.json()).then(data => {
+            const dot = document.getElementById('server-status-dot');
+            const text = document.getElementById('server-status-text');
+            if (dot && text) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-green-500';
+                text.textContent = 'Server: Online (' + data.uptime + ' uptime)';
+            }
+        }).catch(() => {});
+    </script>
+</body>
+</html>

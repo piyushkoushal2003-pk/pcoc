@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Health & Disease Database - PetCare Pro</title>
+    <meta name="description" content="Explore evidence-based clinical pathology, disease symptoms, treatment protocols, and monitoring guidance across companion animals.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col antialiased">
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🐾
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-xl font-extrabold text-slate-800 tracking-tight">PetCare</span>
+                            <span class="text-xl font-extrabold text-blue-600 tracking-tight">Pro</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Clinical Consultation & AI Triage</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="ai-consultation.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">
+                        <span class="flex items-center space-x-1.5">
+                            <span>AI Consultation</span>
+                            <span class="text-[10px] bg-gradient-to-r from-teal-500 to-blue-500 text-white font-bold px-1.5 py-0.2 rounded-full">24/7</span>
+                        </span>
+                    </a>
+                    <a href="vet-booking.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Book Vet</a>
+                    <a href="pet-database.html" class="nav-link text-blue-600 font-semibold active">Pet Database</a>
+                    <a href="animal-search.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Find My Pet</a>
+                </nav>
+
+                <!-- Action Button & Mobile Hamburger -->
+                <div class="flex items-center space-x-3">
+                    <a href="vet-booking.html" class="hidden sm:inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                        <span>Book Visit</span>
+                        <span class="ml-1">&rarr;</span>
+                    </a>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-600 hover:text-blue-600 rounded-lg focus:outline-none" aria-label="Toggle Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="lg:hidden hidden pt-3 pb-2 border-t border-slate-100 mt-2">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🏠 Home</a>
+                    <a href="ai-consultation.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🤖 AI Consultation (24/7)</a>
+                    <a href="vet-booking.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">👨‍⚕️ Book Veterinarian</a>
+                    <a href="pet-database.html" class="px-3 py-2 rounded-lg text-blue-600 bg-blue-50 font-semibold">📚 Pet Database</a>
+                    <a href="animal-search.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🔍 Find My Pet</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 sm:py-12">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Pet Medical & Disease Database</h1>
+                <p class="text-xs sm:text-base text-slate-600 mt-2 max-w-xl mx-auto">
+                    Evidence-based clinical pathology, symptom reference, severity levels, and treatment protocols.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                <button onclick="filterCategory('all')" class="db-filter-btn bg-purple-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors" data-cat="all">All Species</button>
+                <button onclick="filterCategory('dog')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="dog">🐕 Dogs</button>
+                <button onclick="filterCategory('cat')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="cat">🐱 Cats</button>
+                <button onclick="filterCategory('bird')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="bird">🦜 Birds</button>
+                <button onclick="filterCategory('rabbit')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="rabbit">🐰 Rabbits</button>
+                <button onclick="filterCategory('fish')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="fish">🐠 Fish</button>
+                <button onclick="filterCategory('hamster')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="hamster">🐹 Small Rodents</button>
+                <button onclick="filterCategory('turtle')" class="db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors" data-cat="turtle">🐢 Reptiles</button>
+            </div>
+
+            <!-- Database Cards Grid -->
+            <div id="database-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500">
+            <p>&copy; 2026 PetCare Pro Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        let animals = [];
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        async function loadDatabase(category = 'all') {
+            const container = document.getElementById('database-content');
+            container.innerHTML = '<div class="col-span-full p-8 text-center text-gray-400 text-sm">Loading medical library...</div>';
+
+            try {
+                const res = await window.API.getAnimals(category);
+                animals = res.data || [];
+
+                if (animals.length === 0) {
+                    container.innerHTML = '<div class="col-span-full text-center text-gray-500 p-8">No records found.</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                animals.forEach(animal => {
+                    animal.diseases.forEach(disease => {
+                        const isCritical = disease.severity.includes('Critical') || disease.severity.includes('Severe');
+                        const badgeColor = isCritical ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800';
+
+                        const card = document.createElement('div');
+                        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow';
+                        card.innerHTML = `
+                            <div class="flex items-center space-x-3 mb-3">
+                                <span class="text-3xl">${animal.emoji}</span>
+                                <div>
+                                    <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full uppercase">${animal.category}</span>
+                                    <h3 class="font-bold text-gray-900 text-base mt-0.5">${escapeHtml(disease.name)}</h3>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-xs text-gray-600 mb-4">
+                                <div>
+                                    <strong class="text-gray-800">Symptoms:</strong>
+                                    <p class="mt-0.5">${escapeHtml(disease.symptoms)}</p>
+                                </div>
+                                <div>
+                                    <strong class="text-gray-800">Treatment Protocol:</strong>
+                                    <p class="mt-0.5">${escapeHtml(disease.treatment)}</p>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${badgeColor}">${escapeHtml(disease.severity)}</span>
+                                <a href="vet-booking.html?pet=${animal.id}&reason=Consultation for ${encodeURIComponent(disease.name)}" class="text-xs text-blue-600 hover:text-blue-800 font-semibold">
+                                    Consult Vet &rarr;
+                                </a>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                });
+            } catch (err) {
+                container.innerHTML = `<div class="col-span-full text-red-500 text-center p-8">Failed to load library: ${err.message}</div>`;
+            }
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.db-filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = 'db-filter-btn bg-purple-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors';
+                } else {
+                    btn.className = 'db-filter-btn bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors';
+                }
+            });
+            loadDatabase(cat);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDatabase('all');
+        });
+    </script>
+</body>
+</html>

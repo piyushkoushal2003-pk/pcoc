@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pet Consultation - PetCare Pro</title>
+    <meta name="description" content="Instant 24/7 AI-powered pet symptom triage, medical guidance, first-aid steps, and veterinary specialty matching.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col antialiased">
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex items-center justify-between">
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center space-x-3 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        🐾
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-xl font-extrabold text-slate-800 tracking-tight">PetCare</span>
+                            <span class="text-xl font-extrabold text-blue-600 tracking-tight">Pro</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Clinical Consultation & AI Triage</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="ai-consultation.html" class="nav-link text-blue-600 font-semibold active">
+                        <span class="flex items-center space-x-1.5">
+                            <span>AI Consultation</span>
+                            <span class="text-[10px] bg-gradient-to-r from-teal-500 to-blue-500 text-white font-bold px-1.5 py-0.2 rounded-full">24/7</span>
+                        </span>
+                    </a>
+                    <a href="vet-booking.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Book Vet</a>
+                    <a href="pet-database.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Pet Database</a>
+                    <a href="animal-search.html" class="nav-link text-slate-600 hover:text-blue-600 transition-colors">Find My Pet</a>
+                </nav>
+
+                <!-- Action Button & Mobile Hamburger -->
+                <div class="flex items-center space-x-3">
+                    <a href="vet-booking.html" class="hidden sm:inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                        <span>Book Visit</span>
+                        <span class="ml-1">&rarr;</span>
+                    </a>
+
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-slate-600 hover:text-blue-600 rounded-lg focus:outline-none" aria-label="Toggle Navigation Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" class="lg:hidden hidden pt-3 pb-2 border-t border-slate-100 mt-2">
+                <div class="flex flex-col space-y-2 text-sm font-medium">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🏠 Home</a>
+                    <a href="ai-consultation.html" class="px-3 py-2 rounded-lg text-blue-600 bg-blue-50 font-semibold">🤖 AI Consultation (24/7)</a>
+                    <a href="vet-booking.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">👨‍⚕️ Book Veterinarian</a>
+                    <a href="pet-database.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">📚 Pet Database</a>
+                    <a href="animal-search.html" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-100">🔍 Find My Pet</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 py-8 sm:py-12">
+        <div class="container mx-auto px-4 sm:px-6 max-w-4xl">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">24/7 AI Pet Health Assistant</h1>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span> Active
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Instant clinical triage, emergency poison grading, and specialized care guidance.</p>
+                </div>
+
+                <!-- Pet Type Quick Filter -->
+                <div class="flex items-center space-x-1.5 overflow-x-auto pb-1">
+                    <button onclick="selectPetType('dog')" class="pet-pill bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap" data-pet="dog">🐕 Dog</button>
+                    <button onclick="selectPetType('cat')" class="pet-pill bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap" data-pet="cat">🐱 Cat</button>
+                    <button onclick="selectPetType('bird')" class="pet-pill bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap" data-pet="bird">🦜 Bird</button>
+                    <button onclick="selectPetType('rabbit')" class="pet-pill bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap" data-pet="rabbit">🐰 Rabbit</button>
+                </div>
+            </div>
+
+            <!-- Chat Box Container -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[650px]">
+                <!-- Quick Symptom Prompts Bar -->
+                <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 flex items-center space-x-2 overflow-x-auto text-xs text-slate-600">
+                    <span class="font-bold text-slate-400 uppercase tracking-wider text-[10px] flex-shrink-0">Quick Triage:</span>
+                    <button onclick="sendQuickMessage('My dog has a hacking dry cough and seems lethargic')" class="symptom-chip bg-white border border-slate-300 rounded-full px-2.5 py-1 whitespace-nowrap hover:bg-blue-50">🐕 Dry Cough</button>
+                    <button onclick="sendQuickMessage('My cat has been vomiting and straining in the litter box')" class="symptom-chip bg-white border border-slate-300 rounded-full px-2.5 py-1 whitespace-nowrap hover:bg-blue-50">🐱 Cat Straining to Urinate</button>
+                    <button onclick="sendQuickMessage('My rabbit has not eaten hay or passed droppings for 6 hours')" class="symptom-chip bg-white border border-slate-300 rounded-full px-2.5 py-1 whitespace-nowrap hover:bg-blue-50">🐰 Rabbit not eating hay</button>
+                    <button onclick="sendQuickMessage('My pet is limping on its hind leg after jumping')" class="symptom-chip bg-white border border-slate-300 rounded-full px-2.5 py-1 whitespace-nowrap hover:bg-blue-50">🐾 Limping leg</button>
+                    <button onclick="sendQuickMessage('My dog ate dark chocolate about 30 minutes ago')" class="symptom-chip bg-red-50 text-red-700 border border-red-200 rounded-full px-2.5 py-1 whitespace-nowrap font-medium hover:bg-red-100">⚠️ Ate chocolate</button>
+                </div>
+
+                <!-- Messages Thread -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-slate-50/50">
+                    <!-- Welcome Message -->
+                    <div class="chat-message flex items-start space-x-2 sm:space-x-3 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-base flex-shrink-0">
+                            🤖
+                        </div>
+                        <div class="bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-none p-4 max-w-lg shadow-sm">
+                            <div class="text-xs font-bold text-blue-600 mb-1">PetCare AI Triage Assistant</div>
+                            <p class="text-sm leading-relaxed">
+                                Hello! I'm your AI Pet Care Assistant. Please describe what's happening with your pet:
+                            </p>
+                            <ul class="text-xs text-slate-600 mt-2 space-y-1 list-disc list-inside">
+                                <li>Species and approximate age</li>
+                                <li>Observed symptoms (coughing, vomiting, diarrhea, limping)</li>
+                                <li>Any accidental ingestion of toxins (chocolate, grapes, medications)</li>
+                            </ul>
+                            <div class="mt-3 text-[11px] text-slate-400 border-t pt-2">
+                                💡 <em>Click one of the prompt chips above or type your pet's condition below.</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Controls -->
+                <div class="p-3 sm:p-4 bg-white border-t border-slate-200">
+                    <div class="flex items-center space-x-2">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            placeholder="Describe symptoms (e.g. 'Dog ate chocolate', 'Cat sneezing and wheezing')..." 
+                            class="flex-1 bg-slate-100 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+                        >
+                        <button 
+                            id="chat-send-btn"
+                            onclick="sendChatMessage()" 
+                            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition-colors flex items-center space-x-1.5 shadow-sm">
+                            <span>Send</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1">
+                        <span>Press <strong>Enter</strong> to send &bull; Instant evaluation</span>
+                        <a href="vet-booking.html" class="text-blue-600 hover:underline">Prefer in-person doctor? Book a visit &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500">
+            <p>⚠️ <strong>Clinical Notice:</strong> This AI assistant provides preliminary screening and triage. In acute emergencies, visit an emergency animal hospital immediately.</p>
+            <div class="mt-2 text-slate-400">&copy; 2026 PetCare Pro Platform. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        let currentPet = 'dog';
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function selectPetType(pet) {
+            currentPet = pet;
+            document.querySelectorAll('.pet-pill').forEach(btn => {
+                if (btn.getAttribute('data-pet') === pet) {
+                    btn.className = 'pet-pill bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap';
+                } else {
+                    btn.className = 'pet-pill bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap';
+                }
+            });
+        }
+
+        function sendQuickMessage(text) {
+            const input = document.getElementById('chat-input');
+            if (input) input.value = text;
+            sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = (input ? input.value : '').trim();
+            if (!message) return;
+
+            input.value = '';
+            appendUserBubble(message);
+            showTyping();
+
+            try {
+                const res = await window.API.consultAI(message, currentPet);
+                hideTyping();
+                if (res?.data) {
+                    appendAIBubble(res.data);
+                }
+            } catch (err) {
+                hideTyping();
+                appendSimpleError(err.message || 'Error communicating with AI service.');
+            }
+        }
+
+        function appendUserBubble(text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'chat-message flex items-start justify-end space-x-2 mb-4';
+            div.innerHTML = `
+                <div class="bg-blue-600 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-sm sm:max-w-md shadow-sm text-sm">
+                    ${escapeHtml(text)}
+                </div>
+                <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">You</div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendAIBubble(data) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'chat-message flex items-start space-x-2 sm:space-x-3 mb-4';
+
+            const badgeClass = data.isEmergency ? 'bg-red-600 text-white animate-pulse' : 'bg-blue-100 text-blue-800';
+
+            let emergencyHtml = '';
+            if (data.emergencyWarnings && data.emergencyWarnings.length > 0) {
+                emergencyHtml = `
+                    <div class="bg-red-50 border-l-4 border-red-600 p-3 rounded-r-lg mb-3">
+                        ${data.emergencyWarnings.map(w => `
+                            <div class="font-bold text-red-800 text-xs sm:text-sm">🚨 ${escapeHtml(w.title)}</div>
+                            <div class="text-xs text-red-700 mt-1">${escapeHtml(w.action)}</div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            let conditionsHtml = '';
+            if (data.suggestedConditions && data.suggestedConditions.length > 0) {
+                conditionsHtml = `
+                    <div class="mb-3">
+                        <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Potential Considerations:</span>
+                        <div class="space-y-1.5 mt-1">
+                            ${data.suggestedConditions.map(c => `
+                                <div class="p-2.5 rounded-lg bg-gray-50 border border-gray-100 text-xs">
+                                    <div class="font-semibold text-gray-800">${escapeHtml(c.name)} <span class="text-gray-500 font-normal">(${escapeHtml(c.severity)})</span></div>
+                                    <div class="text-gray-600 mt-0.5"><strong class="text-gray-700">Protocol:</strong> ${escapeHtml(c.treatment)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            let homeCareHtml = '';
+            if (data.homeCareSteps && data.homeCareSteps.length > 0) {
+                homeCareHtml = `
+                    <div class="bg-blue-50 border border-blue-100 rounded-lg p-2.5 mb-3 text-xs">
+                        <div class="font-semibold text-blue-900 mb-1">📋 First Aid & Monitoring:</div>
+                        <ul class="space-y-1 text-blue-800">
+                            ${data.homeCareSteps.map(step => `<li>• ${escapeHtml(step)}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            const bookingUrl = `vet-booking.html?pet=${encodeURIComponent(data.detectedSpecies.toLowerCase())}&reason=${encodeURIComponent('AI Triage: ' + data.triageLevel + ' for ' + data.detectedSpecies)}`;
+
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-base flex-shrink-0">${data.petEmoji || '🤖'}</div>
+                <div class="bg-white border border-gray-200 text-gray-800 rounded-2xl rounded-tl-none p-4 max-w-lg shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-500">Triage Assessment</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full font-bold ${badgeClass}">${escapeHtml(data.triageLevel)}</span>
+                    </div>
+                    ${emergencyHtml}
+                    ${conditionsHtml}
+                    ${homeCareHtml}
+                    <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-gray-400">Spec: ${escapeHtml(data.recommendedSpecialty)}</span>
+                        <a href="${bookingUrl}" class="bg-green-600 hover:bg-green-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors">
+                            🗓️ Schedule Vet Consultation &rarr;
+                        </a>
+                    </div>
+                    <div class="text-[10px] text-gray-400 italic mt-2">${escapeHtml(data.disclaimer)}</div>
+                </div>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTyping() {
+            const container = document.getElementById('chat-messages');
+            const ind = document.createElement('div');
+            ind.id = 'typing-indicator';
+            ind.className = 'chat-message flex items-center space-x-2 mb-4';
+            ind.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">🤖</div>
+                <div class="bg-gray-100 rounded-2xl rounded-tl-none px-4 py-2.5 text-xs text-gray-500">Evaluating symptoms...</div>
+            `;
+            container.appendChild(ind);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function hideTyping() {
+            const ind = document.getElementById('typing-indicator');
+            if (ind) ind.remove();
+        }
+
+        function appendSimpleError(msg) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'chat-message text-center p-3 text-xs text-red-600 bg-red-50 rounded-xl mb-4';
+            div.textContent = msg;
+            container.appendChild(div);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.getElementById('chat-input').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                sendChatMessage();
+            }
+        });
+    </script>
+</body>
+</html>

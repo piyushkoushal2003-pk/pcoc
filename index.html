@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Pro - Online Pet Consultation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .chat-message { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .typing-indicator {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-green-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-500">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <div class="text-2xl sm:text-3xl">🐾</div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-800">PetCare Pro</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <button onclick="showSection('home')" class="nav-btn text-blue-600 font-semibold">Home</button>
+                    <button onclick="showSection('ai-chat')" class="nav-btn text-gray-600 hover:text-blue-600">AI Consultation</button>
+                    <button onclick="showSection('vet-booking')" class="nav-btn text-gray-600 hover:text-blue-600">Book Vet</button>
+                    <button onclick="showSection('pet-database')" class="nav-btn text-gray-600 hover:text-blue-600">Pet Database</button>
+                    <button onclick="showSection('animal-search')" class="nav-btn text-gray-600 hover:text-blue-600">Find My Pet</button>
+                </nav>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-gray-600 hover:text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+                <div class="px-4 py-4 space-y-2">
+                    <button onclick="showSection('home'); closeMobileMenu()" class="block w-full text-left py-2 text-gray-600 hover:text-blue-600">Home</button>
+                    <button onclick="showSection('ai-chat'); closeMobileMenu()" class="block w-full text-left py-2 text-gray-600 hover:text-blue-600">AI Consultation</button>
+                    <button onclick="showSection('vet-booking'); closeMobileMenu()" class="block w-full text-left py-2 text-gray-600 hover:text-blue-600">Book Vet</button>
+                    <button onclick="showSection('pet-database'); closeMobileMenu()" class="block w-full text-left py-2 text-gray-600 hover:text-blue-600">Pet Database</button>
+                    <button onclick="showSection('animal-search'); closeMobileMenu()" class="block w-full text-left py-2 text-gray-600 hover:text-blue-600">Find My Pet</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section-content">
+        <div class="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <div class="text-center mb-8 sm:mb-12">
+                <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mb-4">Professional Pet Care at Your Fingertips</h2>
+                <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto">Get instant AI-powered advice for your pet's health concerns or book a consultation with certified veterinarians.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12">
+                <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center hover:shadow-xl transition-shadow">
+                    <div class="text-3xl sm:text-4xl mb-4">🤖</div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-3">AI Consultation</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4">Get instant answers about your pet's symptoms and health concerns</p>
+                    <button onclick="showSection('ai-chat')" class="bg-blue-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors text-sm sm:text-base">Start Chat</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center hover:shadow-xl transition-shadow">
+                    <div class="text-3xl sm:text-4xl mb-4">👨‍⚕️</div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-3">Vet Consultation</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4">Book appointments with certified veterinarians for professional care</p>
+                    <button onclick="showSection('vet-booking')" class="bg-green-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-green-600 transition-colors text-sm sm:text-base">Book Now</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center hover:shadow-xl transition-shadow">
+                    <div class="text-3xl sm:text-4xl mb-4">📚</div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-3">Pet Database</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4">Explore comprehensive information about pets, diseases, and treatments</p>
+                    <button onclick="showSection('pet-database')" class="bg-purple-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-purple-600 transition-colors text-sm sm:text-base">Explore</button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 text-center hover:shadow-xl transition-shadow">
+                    <div class="text-3xl sm:text-4xl mb-4">🔍</div>
+                    <h3 class="text-lg sm:text-xl font-semibold mb-3">Find My Pet</h3>
+                    <p class="text-sm sm:text-base text-gray-600 mb-4">Search for your animal type and get personalized consultation suggestions</p>
+                    <button onclick="showSection('animal-search')" class="bg-orange-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors text-sm sm:text-base">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section id="ai-chat" class="section-content hidden">
+        <div class="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-blue-500 text-white p-4 sm:p-6">
+                        <h2 class="text-xl sm:text-2xl font-bold flex items-center">
+                            <span class="mr-2 sm:mr-3">🤖</span>
+                            <span class="hidden sm:inline">AI Pet Health Assistant</span>
+                            <span class="sm:hidden">AI Assistant</span>
+                        </h2>
+                        <p class="mt-2 opacity-90 text-sm sm:text-base">Describe your pet's symptoms and get instant guidance</p>
+                    </div>
+
+                    <div id="chat-messages" class="h-64 sm:h-80 md:h-96 overflow-y-auto p-3 sm:p-6 space-y-3 sm:space-y-4">
+                        <div class="chat-message flex items-start space-x-2 sm:space-x-3">
+                            <div class="bg-blue-100 rounded-full p-1.5 sm:p-2 flex-shrink-0">🤖</div>
+                            <div class="bg-gray-100 rounded-lg p-2 sm:p-3 max-w-xs sm:max-w-md">
+                                <p class="text-sm sm:text-base">Hello! I'm your AI pet health assistant. Please tell me about your pet and any symptoms you've noticed. What type of animal do you have?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t p-3 sm:p-6">
+                        <div class="flex space-x-2 sm:space-x-3">
+                            <input type="text" id="chat-input" placeholder="Describe your pet's symptoms..." class="flex-1 border border-gray-300 rounded-lg px-3 sm:px-4 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button onclick="sendMessage()" class="bg-blue-500 text-white px-4 sm:px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors text-sm sm:text-base whitespace-nowrap">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vet Booking Section -->
+    <section id="vet-booking" class="section-content hidden">
+        <div class="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8">Book a Veterinarian Consultation</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-4">Available Veterinarians</h3>
+                        <div id="vet-list" class="space-y-4">
+                            <!-- Vet cards will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-4 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-4">Book Appointment</h3>
+                        <form id="booking-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pet Name</label>
+                                <input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pet Type</label>
+                                <select class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Select pet type</option>
+                                    <option value="dog">Dog</option>
+                                    <option value="cat">Cat</option>
+                                    <option value="bird">Bird</option>
+                                    <option value="rabbit">Rabbit</option>
+                                    <option value="hamster">Hamster</option>
+                                    <option value="fish">Fish</option>
+                                    <option value="reptile">Reptile</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Date</label>
+                                <input type="date" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Time</label>
+                                <select class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Reason for Visit</label>
+                                <textarea class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3" placeholder="Describe your pet's symptoms or reason for visit"></textarea>
+                            </div>
+                            <button type
+                            ="submit" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors text-sm sm:text-base">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animal Search Section -->
+    <section id="animal-search" class="section-content hidden">
+        <div class="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8">Find Your Pet & Get Consultation Suggestions</h2>
+                
+                <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 mb-6 sm:mb-8">
+                    <div class="text-center mb-6">
+                        <div class="text-4xl sm:text-6xl mb-4">🔍</div>
+                        <h3 class="text-lg sm:text-xl font-semibold mb-4">Search for Your Animal</h3>
+                    </div>
+                    
+                    <div class="max-w-md mx-auto">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="animal-search-input" 
+                                placeholder="Type your pet's name (e.g., dog, cat, parrot...)" 
+                                class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 pr-12 focus:outline-none focus:border-blue-500 text-sm sm:text-lg"
+                                oninput="searchAnimal()"
+                            >
+                            <div class="absolute right-3 top-3 text-gray-400">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div id="search-suggestions" class="mt-2 bg-white border border-gray-200 rounded-lg shadow-lg hidden">
+                            <!-- Search suggestions will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="animal-results" class="hidden">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div id="animal-header" class="bg-gradient-to-r from-blue-500 to-green-500 text-white p-4 sm:p-6">
+                            <!-- Animal header will be populated -->
+                        </div>
+                        
+                        <div class="p-4 sm:p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-semibold mb-4 flex items-center">
+                                        <span class="mr-2">🏥</span>
+                                        Common Health Issues
+                                    </h3>
+                                    <div id="health-issues" class="space-y-3">
+                                        <!-- Health issues will be populated -->
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg sm:text-xl font-semibold mb-4 flex items-center">
+                                        <span class="mr-2">💡</span>
+                                        Consultation Suggestions
+                                    </h3>
+                                    <div id="consultation-suggestions" class="space-y-4">
+                                        <!-- Consultation suggestions will be populated -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 sm:mt-8 pt-6 border-t">
+                                <h3 class="text-lg sm:text-xl font-semibold mb-4 flex items-center">
+                                    <span class="mr-2">🎯</span>
+                                    Recommended Actions
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <button onclick="showSection('ai-chat')" class="bg-blue-500 text-white p-4 rounded-lg hover:bg-blue-600 transition-colors text-center">
+                                        <div class="text-xl sm:text-2xl mb-2">🤖</div>
+                                        <div class="font-semibold text-sm sm:text-base">Chat with AI</div>
+                                        <div class="text-xs sm:text-sm opacity-90">Get instant advice</div>
+                                    </button>
+                                    <button onclick="showSection('vet-booking')" class="bg-green-500 text-white p-4 rounded-lg hover:bg-green-600 transition-colors text-center">
+                                        <div class="text-xl sm:text-2xl mb-2">👨‍⚕️</div>
+                                        <div class="font-semibold text-sm sm:text-base">Book Vet Visit</div>
+                                        <div class="text-xs sm:text-sm opacity-90">Professional care</div>
+                                    </button>
+                                    <button onclick="showSection('pet-database')" class="bg-purple-500 text-white p-4 rounded-lg hover:bg-purple-600 transition-colors text-center">
+                                        <div class="text-xl sm:text-2xl mb-2">📚</div>
+                                        <div class="font-semibold text-sm sm:text-base">Learn More</div>
+                                        <div class="text-xs sm:text-sm opacity-90">Explore database</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Database Section -->
+    <section id="pet-database" class="section-content hidden">
+        <div class="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8">Pet Health Database</h2>
+            
+            <div class="mb-6">
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <button onclick="filterPets('all')" class="filter-btn bg-blue-500 text-white px-3 sm:px-4 py-2 rounded-lg text-sm sm:text-base">All</button>
+                    <button onclick="filterPets('dog')" class="filter-btn bg-gray-200 text-gray-700 px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-300 text-sm sm:text-base">Dogs</button>
+                    <button onclick="filterPets('cat')" class="filter-btn bg-gray-200 text-gray-700 px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-300 text-sm sm:text-base">Cats</button>
+                    <button onclick="filterPets('bird')" class="filter-btn bg-gray-200 text-gray-700 px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-300 text-sm sm:text-base">Birds</button>
+                    <button onclick="filterPets('rabbit')" class="filter-btn bg-gray-200 text-gray-700 px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-300 text-sm sm:text-base">Rabbits</button>
+                    <button onclick="filterPets('fish')" class="filter-btn bg-gray-200 text-gray-700 px-3 sm:px-4 py-2 rounded-lg hover:bg-gray-300 text-sm sm:text-base">Fish</button>
+                </div>
+            </div>
+
+            <div id="pet-database-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Pet information cards will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Expanded animal database with search functionality
+        const animalDatabase = {
+            // Dogs
+            dog: {
+                emoji: "🐕", names: ["dog", "puppy", "canine"], category: "Mammal",
+                description: "Loyal companions that require regular exercise, training, and social interaction.",
+                diseases: [
+                    {
+                        name: "Kennel Cough",
+                        symptoms: "Dry, hacking cough, retching, nasal discharge",
+                        treatment: "Rest, humidity, antibiotics if bacterial, cough suppressants",
+                        severity: "Mild to Moderate"
+                    },
+                    {
+                        name: "Hip Dysplasia",
+                        symptoms: "Limping, difficulty rising, reduced activity, pain",
+                        treatment: "Weight management, physical therapy, anti-inflammatory drugs, surgery in severe cases",
+                        severity: "Moderate to Severe"
+                    },
+                    {
+                        name: "Parvovirus",
+                        symptoms: "Severe vomiting, bloody diarrhea, lethargy, dehydration",
+                        treatment: "Immediate veterinary care, IV fluids, anti-nausea medication, antibiotics",
+                        severity: "Severe"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor eating and drinking habits daily",
+                    "Watch for changes in energy levels or behavior",
+                    "Check for limping or difficulty moving",
+                    "Annual vaccinations and health checkups recommended"
+                ]
+            },
+            cat: {
+                emoji: "🐱", names: ["cat", "kitten", "feline"], category: "Mammal",
+                description: "Independent pets that need mental stimulation, proper nutrition, and regular health monitoring.",
+                diseases: [
+                    {
+                        name: "Upper Respiratory Infection",
+                        symptoms: "Sneezing, nasal discharge, eye discharge, lethargy",
+                        treatment: "Supportive care, antibiotics if bacterial, eye drops, humidifier",
+                        severity: "Mild to Moderate"
+                    },
+                    {
+                        name: "Urinary Blockage",
+                        symptoms: "Straining to urinate, blood in urine, crying when urinating",
+                        treatment: "Emergency veterinary care, catheterization, IV fluids, pain management",
+                        severity: "Severe"
+                    },
+                    {
+                        name: "Dental Disease",
+                        symptoms: "Bad breath, yellow tartar, difficulty eating, drooling",
+                        treatment: "Professional dental cleaning, tooth extraction if needed, antibiotics",
+                        severity: "Moderate"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor litter box habits for changes",
+                    "Watch for hiding or behavioral changes",
+                    "Check for eating and grooming patterns",
+                    "Regular dental checkups are important"
+                ]
+            },
+            bird: {
+                emoji: "🦜", names: ["bird", "parrot", "parakeet", "canary", "cockatiel", "budgie"], category: "Avian",
+                description: "Social creatures requiring specialized diets, mental stimulation, and temperature control.",
+                diseases: [
+                    {
+                        name: "Psittacosis",
+                        symptoms: "Lethargy, loss of appetite, nasal discharge, difficulty breathing",
+                        treatment: "Antibiotics (doxycycline), supportive care, isolation",
+                        severity: "Moderate to Severe"
+                    },
+                    {
+                        name: "Feather Plucking",
+                        symptoms: "Self-destructive feather removal, bare patches, skin irritation",
+                        treatment: "Address underlying stress, environmental enrichment, behavioral therapy",
+                        severity: "Moderate"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor droppings for color and consistency changes",
+                    "Watch for changes in vocalization patterns",
+                    "Check for feather condition and plucking",
+                    "Ensure proper diet with pellets and fresh foods"
+                ]
+            },
+            rabbit: {
+                emoji: "🐰", names: ["rabbit", "bunny", "hare"], category: "Mammal",
+                description: "Gentle herbivores that need high-fiber diets, exercise space, and careful handling.",
+                diseases: [
+                    {
+                        name: "GI Stasis",
+                        symptoms: "Loss of appetite, small or no droppings, lethargy, hunched posture",
+                        treatment: "Immediate veterinary care, force feeding, gut motility drugs, pain management",
+                        severity: "Severe"
+                    },
+                    {
+                        name: "Dental Problems",
+                        symptoms: "Difficulty eating, drooling, weight loss, overgrown teeth",
+                        treatment: "Dental trimming, proper diet, regular dental checkups",
+                        severity: "Moderate"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor eating and droppings daily",
+                    "Watch for signs of dental overgrowth",
+                    "Check for proper exercise and movement",
+                    "Ensure high-fiber diet with hay"
+                ]
+            },
+            fish: {
+                emoji: "🐠", names: ["fish", "goldfish", "betta", "tropical fish"], category: "Aquatic",
+                description: "Aquatic pets requiring proper water conditions, filtration, and species-appropriate diets.",
+                diseases: [
+                    {
+                        name: "Ich (White Spot Disease)",
+                        symptoms: "White spots on body and fins, scratching against objects, rapid breathing",
+                        treatment: "Increase water temperature, aquarium salt, anti-parasitic medication",
+                        severity: "Moderate"
+                    },
+                    {
+                        name: "Fin Rot",
+                        symptoms: "Frayed or disintegrating fins, red streaks, lethargy",
+                        treatment: "Improve water quality, antibiotics, aquarium salt treatment",
+                        severity: "Mild to Moderate"
+                    }
+                ],
+                consultationTips: [
+                    "Test water parameters regularly",
+                    "Monitor swimming behavior and appetite",
+                    "Check for visible signs on fins and body",
+                    "Maintain proper filtration and water changes"
+                ]
+            },
+            hamster: {
+                emoji: "🐹", names: ["hamster", "gerbil", "guinea pig"], category: "Small Mammal",
+                description: "Small active pets that need proper bedding, exercise wheels, and balanced nutrition.",
+                diseases: [
+                    {
+                        name: "Wet Tail",
+                        symptoms: "Diarrhea, lethargy, dehydration, hunched posture",
+                        treatment: "Antibiotics, fluid therapy, supportive care, isolation",
+                        severity: "Severe"
+                    },
+                    {
+                        name: "Respiratory Infection",
+                        symptoms: "Sneezing, wheezing, nasal discharge, difficulty breathing",
+                        treatment: "Antibiotics, warm environment, supportive care",
+                        severity: "Moderate"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor activity levels and eating habits",
+                    "Check for proper bedding and cleanliness",
+                    "Watch for signs of respiratory distress",
+                    "Ensure appropriate cage temperature"
+                ]
+            },
+            turtle: {
+                emoji: "🐢", names: ["turtle", "tortoise", "terrapin"], category: "Reptile",
+                description: "Long-lived reptiles requiring proper heating, UV lighting, and species-specific diets.",
+                diseases: [
+                    {
+                        name: "Shell Rot",
+                        symptoms: "Soft spots on shell, discoloration, foul odor",
+                        treatment: "Topical antiseptics, dry docking, antibiotics if severe",
+                        severity: "Moderate"
+                    },
+                    {
+                        name: "Respiratory Infection",
+                        symptoms: "Mouth breathing, wheezing, nasal discharge, lethargy",
+                        treatment: "Antibiotics, proper heating, humidity control",
+                        severity: "Moderate to Severe"
+                    }
+                ],
+                consultationTips: [
+                    "Monitor basking and swimming behavior",
+                    "Check shell condition regularly",
+                    "Ensure proper UVB lighting and heating",
+                    "Maintain clean water and appropriate diet"
+                ]
+            }
+        };
+
+        // Available veterinarians
+        const veterinarians = [
+            {
+                name: "Dr. Pankaj Kumar",
+                specialty: "Small Animals",
+                rating: 4.9,
+                experience: "12 years",
+                image: "👩‍⚕️"
+            },
+            {
+                name: "Dr. Gaurav Pathania",
+                specialty: "Exotic Pets",
+                rating: 4.8,
+                experience: "8 years",
+                image: "👨‍⚕️"
+            },
+            {
+                name: "Dr. Rohit Thakur",
+                specialty: "Emergency Care",
+                rating: 4.9,
+                experience: "15 years",
+                image: "👩‍⚕️"
+            }
+        ];
+
+        // AI responses for different pet types and symptoms
+        const aiResponses = {
+            symptoms: {
+                "cough": "A cough in pets can indicate respiratory issues. For dogs, it might be kennel cough or heart problems. For cats, it could be asthma or upper respiratory infection. I recommend monitoring the frequency and consulting a vet if it persists.",
+                "vomiting": "Vomiting can have many causes - from dietary indiscretion to serious conditions. If it's frequent or accompanied by lethargy, blood, or other symptoms, please see a vet immediately. Withhold food for 12 hours and provide small amounts of water.",
+                "lethargy": "Lethargy or unusual tiredness can indicate various health issues. Monitor your pet's eating, drinking, and bathroom habits. If lethargy persists for more than 24 hours or is accompanied by other symptoms, veterinary attention is needed.",
+                "diarrhea": "Diarrhea can be caused by dietary changes, stress, or infections. Ensure your pet stays hydrated. If it contains blood, is very frequent, or lasts more than 24 hours, please consult a veterinarian.",
+                "limping": "Limping indicates pain or injury. Check for visible wounds, swelling, or foreign objects. Rest your pet and avoid exercise. If limping persists or your pet won't bear weight, see a vet promptly."
+            },
+            general: [
+                "Based on the symptoms you've described, I recommend monitoring your pet closely. If symptoms worsen or persist, please consult with one of our veterinarians.",
+                "This could indicate several conditions. For a proper diagnosis and treatment plan, I'd suggest booking an appointment with a qualified veterinarian.",
+                "While I can provide general guidance, a hands-on examination by a professional veterinarian would be best for your pet's specific situation."
+            ]
+        };
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'font-semibold');
+                btn.classList.add('text-gray-600');
+            });
+            if (event && event.target) {
+                event.target.classList.add('text-blue-600', 'font-semibold');
+                event.target.classList.remove('text-gray-600');
+            }
+        }
+
+        // AI Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Generate AI response
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateAIResponse(message);
+                addMessage(response, 'ai');
+            }, 1500);
+        }
+
+        function addMessage(message, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message flex items-start space-x-2 sm:space-x-3';
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-500 rounded-full p-1.5 sm:p-2 text-white flex-shrink-0">👤</div>
+                    <div class="bg-blue-500 text-white rounded-lg p-2 sm:p-3 max-w-xs sm:max-w-md ml-auto">
+                        <p class="text-sm sm:text-base">${message}</p>
+                    </div>
+                `;
+                messageDiv.classList.add('flex-row-reverse');
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-100 rounded-full p-1.5 sm:p-2 flex-shrink-0">🤖</div>
+                    <div class="bg-gray-100 rounded-lg p-2 sm:p-3 max-w-xs sm:max-w-md">
+                        <p class="text-sm sm:text-base">${message}</p>
+                    </div>
+                `;
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.className = 'chat-message flex items-start space-x-2 sm:space-x-3';
+            typingDiv.innerHTML = `
+                <div class="bg-blue-100 rounded-full p-1.5 sm:p-2 flex-shrink-0">🤖</div>
+                <div class="bg-gray-100 rounded-lg p-2 sm:p-3">
+                    <div class="typing-indicator flex space-x-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for specific symptoms
+            for (const [symptom, response] of Object.entries(aiResponses.symptoms)) {
+                if (lowerMessage.includes(symptom)) {
+                    return response;
+                }
+            }
+            
+            // Check for pet types
+            const petTypes = Object.keys(animalDatabase);
+            for (const petType of petTypes) {
+                if (lowerMessage.includes(petType)) {
+                    const diseases = animalDatabase[petType].diseases;
+                    const randomDisease = diseases[Math.floor(Math.random() * diseases.length)];
+                    return `For ${petType}s, common health concerns include ${randomDisease.name}. Symptoms typically include: ${randomDisease.symptoms}. ${aiResponses.general[0]}`;
+                }
+            }
+            
+            // Default response
+            return aiResponses.general[Math.floor(Math.random() * aiResponses.general.length)];
+        }
+
+        // Enter key support for chat
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Vet booking functionality
+        function loadVeterinarians() {
+            const vetList = document.getElementById('vet-list');
+            vetList.innerHTML = '';
+            
+            veterinarians.forEach((vet, index) => {
+                const vetCard = document.createElement('div');
+                vetCard.className = 'border border-gray-200 rounded-lg p-3 sm:p-4 hover:shadow-md transition-shadow cursor-pointer';
+                vetCard.onclick = () => selectVet(index);
+                
+                vetCard.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="text-xl sm:text-2xl">${vet.image}</div>
+                        <div>
+                            <h4 class="font-semibold text-sm sm:text-base">${vet.name}</h4>
+                            <p class="text-xs sm:text-sm text-gray-600">${vet.specialty}</p>
+                            <div class="flex items-center space-x-2 mt-1">
+                                <span class="text-yellow-500">⭐</span>
+                                <span class="text-xs sm:text-sm">${vet.rating}</span>
+                                <span class="text-xs sm:text-sm text-gray-500">• ${vet.experience}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                vetList.appendChild(vetCard);
+            });
+        }
+
+        function selectVet(index) {
+            // Remove previous selections
+            document.querySelectorAll('#vet-list > div').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50');
+            });
+            
+            // Highlight selected vet
+            const selectedCard = document.querySelectorAll('#vet-list > div')[index];
+            selectedCard.classList.add('border-blue-500', 'bg-blue-50');
+        }
+
+        // Booking form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Appointment booked successfully! You will receive a confirmation email shortly.');
+            this.reset();
+        });
+
+        // Animal search functionality
+        function searchAnimal() {
+            const input = document.getElementById('animal-search-input');
+            const query = input.value.toLowerCase().trim();
+            const suggestions = document.getElementById('search-suggestions');
+            
+            if (query.length < 2) {
+                suggestions.classList.add('hidden');
+                return;
+            }
+            
+            const matches = [];
+            Object.entries(animalDatabase).forEach(([key, animal]) => {
+                animal.names.forEach(name => {
+                    if (name.toLowerCase().includes(query)) {
+                        matches.push({ key, animal, matchedName: name });
+                    }
+                });
+            });
+            
+            if (matches.length > 0) {
+                suggestions.innerHTML = matches.slice(0, 5).map(match => 
+                    `<div class="p-3 hover:bg-gray-100 cursor-pointer border-b last:border-b-0" onclick="selectAnimal('${match.key}')">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xl sm:text-2xl">${match.animal.emoji}</span>
+                            <div>
+                                <div class="font-semibold capitalize text-sm sm:text-base">${match.matchedName}</div>
+                                <div class="text-xs sm:text-sm text-gray-600">${match.animal.category}</div>
+                            </div>
+                        </div>
+                    </div>`
+                ).join('');
+                suggestions.classList.remove('hidden');
+            } else {
+                suggestions.innerHTML = '<div class="p-3 text-gray-500 text-sm">No animals found</div>';
+                suggestions.classList.remove('hidden');
+            }
+        }
+        
+        function selectAnimal(animalKey) {
+            const animal = animalDatabase[animalKey];
+            const input = document.getElementById('animal-search-input');
+            const suggestions = document.getElementById('search-suggestions');
+            const results = document.getElementById('animal-results');
+            
+            // Hide suggestions and clear input
+            suggestions.classList.add('hidden');
+            input.value = animal.names[0];
+            
+            // Populate animal header
+            document.getElementById('animal-header').innerHTML = `
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <div class="text-4xl sm:text-6xl">${animal.emoji}</div>
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold capitalize">${animal.names[0]}</h2>
+                        <p class="text-lg sm:text-xl opacity-90">${animal.category}</p>
+                        <p class="mt-2 opacity-80 text-sm sm:text-base">${animal.description}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Populate health issues
+            const healthIssues = document.getElementById('health-issues');
+            healthIssues.innerHTML = animal.diseases.map(disease => {
+                const severityColor = disease.severity.includes('Severe') ? 'bg-red-100 text-red-800' : 
+                                    disease.severity.includes('Moderate') ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800';
+                return `
+                    <div class="border border-gray-200 rounded-lg p-3 sm:p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-sm sm:text-base">${disease.name}</h4>
+                            <span class="text-xs px-2 py-1 rounded-full ${severityColor}">${disease.severity}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-600 mb-2"><strong>Symptoms:</strong> ${disease.symptoms}</p>
+                        <p class="text-xs sm:text-sm text-gray-600"><strong>Treatment:</strong> ${disease.treatment}</p>
+                    </div>
+                `;
+            }).join('');
+            
+            // Populate consultation suggestions
+            const consultationSuggestions = document.getElementById('consultation-suggestions');
+            consultationSuggestions.innerHTML = `
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 sm:p-4">
+                    <h4 class="font-semibold text-blue-800 mb-3 text-sm sm:text-base">Daily Monitoring Tips</h4>
+                    <ul class="space-y-2">
+                        ${animal.consultationTips.map(tip => `<li class="text-xs sm:text-sm text-blue-700 flex items-start"><span class="mr-2">•</span>${tip}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4">
+                    <h4 class="font-semibold text-green-800 mb-2 text-sm sm:text-base">When to Consult a Vet</h4>
+                    <ul class="text-xs sm:text-sm text-green-700 space-y-1">
+                        <li>• Changes in eating or drinking habits</li>
+                        <li>• Unusual behavior or lethargy</li>
+                        <li>• Visible signs of pain or distress</li>
+                        <li>• Any symptoms lasting more than 24 hours</li>
+                    </ul>
+                </div>
+            `;
+            
+            // Show results
+            results.classList.remove('hidden');
+        }
+        
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            const suggestions = document.getElementById('search-suggestions');
+            const input = document.getElementById('animal-search-input');
+            if (!suggestions.contains(e.target) && e.target !== input) {
+                suggestions.classList.add('hidden');
+            }
+        });
+
+        // Pet database functionality (updated to use animalDatabase)
+        function loadPetDatabase() {
+            const container = document.getElementById('pet-database-content');
+            container.innerHTML = '';
+            
+            Object.entries(animalDatabase).forEach(([petType, data]) => {
+                data.diseases.forEach(disease => {
+                    const card = document.createElement('div');
+                    card.className = `pet-card bg-white rounded-xl shadow-lg p-4 sm:p-6 hover:shadow-xl transition-shadow ${petType}`;
+                    
+                    const severityColor = disease.severity.includes('Severe') ? 'text-red-600' : 
+                                        disease.severity.includes('Moderate') ? 'text-yellow-600' : 'text-green-600';
+                    
+                    card.innerHTML = `
+                        <div class="text-center mb-4">
+                            <div class="text-3xl sm:text-4xl mb-2">${data.emoji}</div>
+                            <h3 class="text-lg sm:text-xl font-semibold capitalize">${petType} - ${disease.name}</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <h4 class="font-semibold text-gray-700 text-sm sm:text-base">Symptoms:</h4>
+                                <p class="text-xs sm:text-sm text-gray-600">${disease.symptoms}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-700 text-sm sm:text-base">Treatment:</h4>
+                                <p class="text-xs sm:text-sm text-gray-600">${disease.treatment}</p>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t">
+                                <span class="text-xs sm:text-sm font-medium">Severity:</span>
+                                <span class="text-xs sm:text-sm font-semibold ${severityColor}">${disease.severity}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(card);
+                });
+            });
+        }
+
+        function filterPets(category) {
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.add('bg-blue-500', 'text-white');
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            
+            // Filter cards
+            document.querySelectorAll('.pet-card').forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVeterinarians();
+            loadPetDatabase();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971b6c610424a70d',t:'MTc1NTYyNTA5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
